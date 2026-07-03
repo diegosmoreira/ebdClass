@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TrimestresRouteImport } from './routes/trimestres'
+import { Route as ProfessoresRouteImport } from './routes/professores'
 import { Route as ClassesRouteImport } from './routes/classes'
 import { Route as IndexRouteImport } from './routes/index'
 
 const TrimestresRoute = TrimestresRouteImport.update({
   id: '/trimestres',
   path: '/trimestres',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfessoresRoute = ProfessoresRouteImport.update({
+  id: '/professores',
+  path: '/professores',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ClassesRoute = ClassesRouteImport.update({
@@ -32,30 +38,34 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/classes': typeof ClassesRoute
+  '/professores': typeof ProfessoresRoute
   '/trimestres': typeof TrimestresRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/classes': typeof ClassesRoute
+  '/professores': typeof ProfessoresRoute
   '/trimestres': typeof TrimestresRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/classes': typeof ClassesRoute
+  '/professores': typeof ProfessoresRoute
   '/trimestres': typeof TrimestresRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/classes' | '/trimestres'
+  fullPaths: '/' | '/classes' | '/professores' | '/trimestres'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/classes' | '/trimestres'
-  id: '__root__' | '/' | '/classes' | '/trimestres'
+  to: '/' | '/classes' | '/professores' | '/trimestres'
+  id: '__root__' | '/' | '/classes' | '/professores' | '/trimestres'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ClassesRoute: typeof ClassesRoute
+  ProfessoresRoute: typeof ProfessoresRoute
   TrimestresRoute: typeof TrimestresRoute
 }
 
@@ -66,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: '/trimestres'
       fullPath: '/trimestres'
       preLoaderRoute: typeof TrimestresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/professores': {
+      id: '/professores'
+      path: '/professores'
+      fullPath: '/professores'
+      preLoaderRoute: typeof ProfessoresRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/classes': {
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ClassesRoute: ClassesRoute,
+  ProfessoresRoute: ProfessoresRoute,
   TrimestresRoute: TrimestresRoute,
 }
 export const routeTree = rootRouteImport
