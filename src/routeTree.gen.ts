@@ -9,38 +9,264 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as UsuariosRouteImport } from './routes/usuarios'
+import { Route as TrocasRouteImport } from './routes/trocas'
+import { Route as TrimestresRouteImport } from './routes/trimestres'
+import { Route as RelatoriosRouteImport } from './routes/relatorios'
+import { Route as ProfessoresRouteImport } from './routes/professores'
+import { Route as PerfilRouteImport } from './routes/perfil'
+import { Route as LicoesRouteImport } from './routes/licoes'
+import { Route as EscalasRouteImport } from './routes/escalas'
+import { Route as ClassesRouteImport } from './routes/classes'
+import { Route as AulasRouteImport } from './routes/aulas'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as EscalasIndexRouteImport } from './routes/escalas.index'
+import { Route as EscalasGerarRouteImport } from './routes/escalas.gerar'
 
+const UsuariosRoute = UsuariosRouteImport.update({
+  id: '/usuarios',
+  path: '/usuarios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrocasRoute = TrocasRouteImport.update({
+  id: '/trocas',
+  path: '/trocas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrimestresRoute = TrimestresRouteImport.update({
+  id: '/trimestres',
+  path: '/trimestres',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RelatoriosRoute = RelatoriosRouteImport.update({
+  id: '/relatorios',
+  path: '/relatorios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfessoresRoute = ProfessoresRouteImport.update({
+  id: '/professores',
+  path: '/professores',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerfilRoute = PerfilRouteImport.update({
+  id: '/perfil',
+  path: '/perfil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LicoesRoute = LicoesRouteImport.update({
+  id: '/licoes',
+  path: '/licoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EscalasRoute = EscalasRouteImport.update({
+  id: '/escalas',
+  path: '/escalas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClassesRoute = ClassesRouteImport.update({
+  id: '/classes',
+  path: '/classes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AulasRoute = AulasRouteImport.update({
+  id: '/aulas',
+  path: '/aulas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EscalasIndexRoute = EscalasIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => EscalasRoute,
+} as any)
+const EscalasGerarRoute = EscalasGerarRouteImport.update({
+  id: '/gerar',
+  path: '/gerar',
+  getParentRoute: () => EscalasRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/aulas': typeof AulasRoute
+  '/classes': typeof ClassesRoute
+  '/escalas': typeof EscalasRouteWithChildren
+  '/licoes': typeof LicoesRoute
+  '/perfil': typeof PerfilRoute
+  '/professores': typeof ProfessoresRoute
+  '/relatorios': typeof RelatoriosRoute
+  '/trimestres': typeof TrimestresRoute
+  '/trocas': typeof TrocasRoute
+  '/usuarios': typeof UsuariosRoute
+  '/escalas/gerar': typeof EscalasGerarRoute
+  '/escalas/': typeof EscalasIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/aulas': typeof AulasRoute
+  '/classes': typeof ClassesRoute
+  '/licoes': typeof LicoesRoute
+  '/perfil': typeof PerfilRoute
+  '/professores': typeof ProfessoresRoute
+  '/relatorios': typeof RelatoriosRoute
+  '/trimestres': typeof TrimestresRoute
+  '/trocas': typeof TrocasRoute
+  '/usuarios': typeof UsuariosRoute
+  '/escalas/gerar': typeof EscalasGerarRoute
+  '/escalas': typeof EscalasIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/aulas': typeof AulasRoute
+  '/classes': typeof ClassesRoute
+  '/escalas': typeof EscalasRouteWithChildren
+  '/licoes': typeof LicoesRoute
+  '/perfil': typeof PerfilRoute
+  '/professores': typeof ProfessoresRoute
+  '/relatorios': typeof RelatoriosRoute
+  '/trimestres': typeof TrimestresRoute
+  '/trocas': typeof TrocasRoute
+  '/usuarios': typeof UsuariosRoute
+  '/escalas/gerar': typeof EscalasGerarRoute
+  '/escalas/': typeof EscalasIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/aulas'
+    | '/classes'
+    | '/escalas'
+    | '/licoes'
+    | '/perfil'
+    | '/professores'
+    | '/relatorios'
+    | '/trimestres'
+    | '/trocas'
+    | '/usuarios'
+    | '/escalas/gerar'
+    | '/escalas/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/aulas'
+    | '/classes'
+    | '/licoes'
+    | '/perfil'
+    | '/professores'
+    | '/relatorios'
+    | '/trimestres'
+    | '/trocas'
+    | '/usuarios'
+    | '/escalas/gerar'
+    | '/escalas'
+  id:
+    | '__root__'
+    | '/'
+    | '/aulas'
+    | '/classes'
+    | '/escalas'
+    | '/licoes'
+    | '/perfil'
+    | '/professores'
+    | '/relatorios'
+    | '/trimestres'
+    | '/trocas'
+    | '/usuarios'
+    | '/escalas/gerar'
+    | '/escalas/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AulasRoute: typeof AulasRoute
+  ClassesRoute: typeof ClassesRoute
+  EscalasRoute: typeof EscalasRouteWithChildren
+  LicoesRoute: typeof LicoesRoute
+  PerfilRoute: typeof PerfilRoute
+  ProfessoresRoute: typeof ProfessoresRoute
+  RelatoriosRoute: typeof RelatoriosRoute
+  TrimestresRoute: typeof TrimestresRoute
+  TrocasRoute: typeof TrocasRoute
+  UsuariosRoute: typeof UsuariosRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/usuarios': {
+      id: '/usuarios'
+      path: '/usuarios'
+      fullPath: '/usuarios'
+      preLoaderRoute: typeof UsuariosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trocas': {
+      id: '/trocas'
+      path: '/trocas'
+      fullPath: '/trocas'
+      preLoaderRoute: typeof TrocasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trimestres': {
+      id: '/trimestres'
+      path: '/trimestres'
+      fullPath: '/trimestres'
+      preLoaderRoute: typeof TrimestresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/relatorios': {
+      id: '/relatorios'
+      path: '/relatorios'
+      fullPath: '/relatorios'
+      preLoaderRoute: typeof RelatoriosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/professores': {
+      id: '/professores'
+      path: '/professores'
+      fullPath: '/professores'
+      preLoaderRoute: typeof ProfessoresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/perfil': {
+      id: '/perfil'
+      path: '/perfil'
+      fullPath: '/perfil'
+      preLoaderRoute: typeof PerfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/licoes': {
+      id: '/licoes'
+      path: '/licoes'
+      fullPath: '/licoes'
+      preLoaderRoute: typeof LicoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/escalas': {
+      id: '/escalas'
+      path: '/escalas'
+      fullPath: '/escalas'
+      preLoaderRoute: typeof EscalasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/classes': {
+      id: '/classes'
+      path: '/classes'
+      fullPath: '/classes'
+      preLoaderRoute: typeof ClassesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aulas': {
+      id: '/aulas'
+      path: '/aulas'
+      fullPath: '/aulas'
+      preLoaderRoute: typeof AulasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,22 +274,49 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/escalas/': {
+      id: '/escalas/'
+      path: '/'
+      fullPath: '/escalas/'
+      preLoaderRoute: typeof EscalasIndexRouteImport
+      parentRoute: typeof EscalasRoute
+    }
+    '/escalas/gerar': {
+      id: '/escalas/gerar'
+      path: '/gerar'
+      fullPath: '/escalas/gerar'
+      preLoaderRoute: typeof EscalasGerarRouteImport
+      parentRoute: typeof EscalasRoute
+    }
   }
 }
 
+interface EscalasRouteChildren {
+  EscalasGerarRoute: typeof EscalasGerarRoute
+  EscalasIndexRoute: typeof EscalasIndexRoute
+}
+
+const EscalasRouteChildren: EscalasRouteChildren = {
+  EscalasGerarRoute: EscalasGerarRoute,
+  EscalasIndexRoute: EscalasIndexRoute,
+}
+
+const EscalasRouteWithChildren =
+  EscalasRoute._addFileChildren(EscalasRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AulasRoute: AulasRoute,
+  ClassesRoute: ClassesRoute,
+  EscalasRoute: EscalasRouteWithChildren,
+  LicoesRoute: LicoesRoute,
+  PerfilRoute: PerfilRoute,
+  ProfessoresRoute: ProfessoresRoute,
+  RelatoriosRoute: RelatoriosRoute,
+  TrimestresRoute: TrimestresRoute,
+  TrocasRoute: TrocasRoute,
+  UsuariosRoute: UsuariosRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
