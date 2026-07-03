@@ -83,6 +83,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:description", content: "Plataforma completa para gerenciar trimestres, classes, professores, lições, aulas e escalas da EBD." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "EBD Manager — Gestão da Escola Bíblica Dominical" },
+      { name: "twitter:description", content: "Plataforma completa para gerenciar trimestres, classes, professores, lições, aulas e escalas da EBD." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b606e0ee-a2bc-4484-be65-862b6663d7b2/id-preview-78be25da--d406b2ff-a49c-412b-980f-7680b6304810.lovable.app-1783038436204.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b606e0ee-a2bc-4484-be65-862b6663d7b2/id-preview-78be25da--d406b2ff-a49c-412b-980f-7680b6304810.lovable.app-1783038436204.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
